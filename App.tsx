@@ -35,7 +35,7 @@ export default function App() {
     const upperCaseCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     const lowerCaseCharacters = 'abcdefghijklmnopqrstuvwxyz';
     const digitCharacters = '1234567890';
-    const symbolCharacters = '!@#$%^&*()_+-={}|:[],;~/?><.';
+    const symbolCharacters = '!@#$%^&*()_+-=[]{}|;:<>,./?';
 
     if (uppercase) {
       characters += upperCaseCharacters;
@@ -70,7 +70,7 @@ export default function App() {
 
   const resetPassword = () => {
     setPassword('');
-    setLowercase(false);
+    setLowercase(true);
     setUppercase(false);
     setNumbers(false);
     setSymbols(false);
@@ -78,7 +78,10 @@ export default function App() {
   };
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled">
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ flexGrow: 1 }}
+    >
       <SafeAreaView style={styles.container}>
         <View style={styles.formContainer}>
           <Text style={styles.title}>Password Generator</Text>
@@ -113,48 +116,57 @@ export default function App() {
                     style={styles.inputStyle}
                     value={values.passwordLength}
                     onChangeText={handleChange('passwordLength')}
-                    placeholder="example 8"
+                    placeholder="e.g: 8"
+                    placeholderTextColor={'rgba(255,255,255,0.78)'}
                     keyboardType="numeric"
                   />
                 </View>
                 <View style={styles.inputWrapper}>
-                  <Text style={styles.heading}>
-                    Include Lowercase Characters
-                  </Text>
+                  <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                    <Text style={{ backgroundColor: '#6FD8BE', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 8, fontWeight: '500', fontSize: 12 }}>abc</Text>
+                    <Text style={styles.heading}>Lowercase</Text>
+                  </View>
                   <BouncyCheckbox
                     useBuiltInState={false}
                     isChecked={lowercase}
                     onPress={() => setLowercase(!lowercase)}
-                    fillColor="#FC80A5"
+                    fillColor="#6FD8BE"
                   />
                 </View>
                 <View style={styles.inputWrapper}>
-                  <Text style={styles.heading}>
-                    Include Uppercase Characters
-                  </Text>
+                  <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                    <Text style={{ backgroundColor: '#7FC8F8', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 8, fontWeight: '500', fontSize: 12 }}>ABC</Text>
+                    <Text style={styles.heading}>Uppercase</Text>
+                  </View>
                   <BouncyCheckbox
                     useBuiltInState={false}
                     isChecked={uppercase}
                     onPress={() => setUppercase(!uppercase)}
-                    fillColor="#29AB87"
+                    fillColor="#7FC8F8"
                   />
                 </View>
                 <View style={styles.inputWrapper}>
-                  <Text style={styles.heading}>Include Number Characters</Text>
+                  <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                    <Text style={{ backgroundColor: '#FFD97D', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 8, fontWeight: '500', fontSize: 12 }}>123</Text>
+                    <Text style={styles.heading}>Numbers</Text>
+                  </View>
                   <BouncyCheckbox
                     useBuiltInState={false}
                     isChecked={numbers}
                     onPress={() => setNumbers(!numbers)}
-                    fillColor="#FED85D"
+                    fillColor="#FFD97D"
                   />
                 </View>
                 <View style={styles.inputWrapper}>
-                  <Text style={styles.heading}>Include Symbols Characters</Text>
+                  <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                    <Text style={{ backgroundColor: '#FF8FA3', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 8, fontWeight: '500', fontSize: 12 }}>!@#</Text>
+                    <Text style={styles.heading}>Symbols</Text>
+                  </View>
                   <BouncyCheckbox
                     useBuiltInState={false}
                     isChecked={symbols}
                     onPress={() => setSymbols(!symbols)}
-                    fillColor="#C9A0DC"
+                    fillColor="#FF8FA3"
                   />
                 </View>
 
@@ -164,9 +176,7 @@ export default function App() {
                     style={styles.primaryButton}
                     onPress={handleSubmit}
                   >
-                    <Text style={styles.primaryButtonText}>
-                      Generate Password
-                    </Text>
+                    <Text style={styles.primaryButtonText}>Generate 🎲</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={styles.secondaryButton}
@@ -175,7 +185,7 @@ export default function App() {
                       resetPassword();
                     }}
                   >
-                    <Text style={styles.secondaryButtonText}>Reset</Text>
+                    <Text style={styles.secondaryButtonText}>Reset 🔄</Text>
                   </TouchableOpacity>
                 </View>
               </>
@@ -184,9 +194,11 @@ export default function App() {
         </View>
         {isPasswordGenerated ? (
           <View style={[styles.card, styles.cardElevated]}>
-            <Text style={styles.subTitle}>Result:</Text>
+            <Text style={styles.subTitle}>Your Password 🔐</Text>
             <Text style={styles.description}>Long Press to Copy</Text>
-            <Text selectable style={styles.generatedPassword}>{password}</Text>
+            <Text selectable style={styles.generatedPassword}>
+              {password}
+            </Text>
           </View>
         ) : null}
       </SafeAreaView>
@@ -197,20 +209,26 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#8E7CC3',
   },
   formContainer: {
-    margin: 8,
-    padding: 8,
+    margin: 12,
+    marginTop: 20,
+    padding: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 25,
   },
   title: {
     fontSize: 32,
     fontWeight: '600',
     marginBottom: 16,
+    color: '#ffffff',
   },
   subTitle: {
     fontSize: 26,
     fontWeight: '600',
     marginBottom: 4,
+    color: '#4A3F6B',
   },
   description: {
     color: '#758283',
@@ -218,6 +236,8 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontSize: 15,
+    color: '#ffffff',
+    fontWeight: '500',
   },
   inputWrapper: {
     marginBottom: 15,
@@ -236,19 +256,20 @@ const styles = StyleSheet.create({
     width: '30%',
     borderWidth: 1,
     borderRadius: 4,
-    borderColor: '#16213e',
+    borderColor: '#ffffff',
+    color: '#ffffff',
+    fontWeight: '500',
   },
   errorText: {
     fontSize: 12,
-    color: '#ff0d10',
+    color: '#FFD3D8',
   },
   primaryButton: {
     width: 120,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
+    padding: 12,
+    borderRadius: 50,
     marginHorizontal: 8,
-    backgroundColor: '#5DA3FA',
+    backgroundColor: '#FF8FA3',
   },
   primaryButtonText: {
     color: '#fff',
@@ -257,21 +278,23 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     width: 120,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
+    padding: 12,
+    borderRadius: 50,
     marginHorizontal: 8,
-    backgroundColor: '#CAD5E2',
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderColor: '#CAD5E2',
+    borderWidth: 2,
     justifyContent: 'center',
   },
   secondaryButtonText: {
     textAlign: 'center',
     fontWeight: '700',
+    color: '#fff',
   },
   card: {
-    padding: 12,
-    borderRadius: 6,
-    marginHorizontal: 12,
+    padding: 16,
+    borderRadius: 25,
+    marginHorizontal: 16,
   },
   cardElevated: {
     backgroundColor: '#ffffff',
@@ -285,9 +308,10 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
   },
   generatedPassword: {
-    fontSize: 22,
+    fontSize: 28,
     textAlign: 'center',
     marginBottom: 12,
-    color: '#000'
+    color: '#4A3F6B',
+    fontWeight: '700',
   },
 });
